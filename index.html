@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SIGERALL · Site da Família SIGER</title>
+<meta name="description" content="Todos os aplicativos da família SIGER, repositórios, skills, agentes e servidores MCP num lugar só.">
+<link rel="icon" href="icones/sigerall.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=Geist+Mono:wght@400;500;600&family=Instrument+Serif:ital@1&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="site.css">
+<script>try{var t=localStorage.getItem('sigerall-tema');if(t)document.documentElement.dataset.theme=t;}catch(e){}</script>
+</head>
+<body>
+<a class="skip" href="#conteudo">Pular para o conteúdo</a>
+
+<nav id="topo" class="topbar" aria-label="Principal">
+  <a class="brand" href="#inicio" aria-label="SIGERALL início"><img src="icones/sigerall.png" alt=""><span>SIGERALL</span></a>
+  <div class="tabs" role="list">
+    <a role="listitem" href="#inicio" class="on">INÍCIO</a>
+    <a role="listitem" href="#aplicativos">APLICATIVOS</a>
+    <a role="listitem" href="#linha">A LINHA</a>
+    <a role="listitem" href="#repositorios">REPOSITÓRIOS</a>
+    <a role="listitem" href="#biblioteca">SKILLS · AGENTES</a>
+    <a role="listitem" href="#mcp">MCP</a>
+    <a role="listitem" href="#criar">CRIAR APP</a>
+    <a role="listitem" href="#projetos">PROJETOS</a>
+  </div>
+  <div class="tools">
+    <a class="cell" id="lnk-github" href="https://github.com/regivaldsud?tab=repositories" target="_blank" rel="noopener" title="Seus repositórios no GitHub">GITHUB ↗</a>
+    <button class="cell icon" id="btn-tema" type="button" title="Tema claro/escuro" aria-label="Trocar tema">◐</button>
+    <a class="cell cta" href="sigerall://mostrar" title="Abre (ou traz para frente) o launcher SIGERALL">ABRIR SIGERALL</a>
+  </div>
+</nav>
+
+<aside class="spy" aria-hidden="true">
+  <a href="#inicio">SIGERALL</a><a href="#aplicativos">APLICATIVOS</a><a href="#linha">A LINHA</a><a href="#principios">PRINCÍPIOS</a><a href="#repositorios">REPOSITÓRIOS</a><a href="#biblioteca">BIBLIOTECA</a><a href="#mcp">MCP</a><a href="#criar">CRIAR APP</a>
+</aside>
+
+<main id="conteudo">
+
+<!-- ======================================================== HERO -->
+<section id="inicio" class="hero">
+  <div class="aurora" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+  <div class="orbit" aria-hidden="true">
+    <svg viewBox="0 0 1200 720" preserveAspectRatio="xMidYMid slice"><ellipse cx="600" cy="380" rx="560" ry="300"/><ellipse cx="600" cy="380" rx="420" ry="220"/><ellipse cx="600" cy="380" rx="700" ry="390"/></svg>
+    <div id="hero-icons"></div>
+  </div>
+  <div class="hero-in">
+    <h1 class="wordmark">SIGERALL</h1>
+    <p class="lead">Controle de todos os aplicativos.</p>
+    <p class="sub">A central da família SIGER: cada programa, repositório, skill, agente e servidor MCP num lugar só — ligada ao launcher e ao GitHub.</p>
+    <div class="btns">
+      <a class="btn primary" href="sigerall://mostrar"><span aria-hidden="true">▶</span> ABRIR O LAUNCHER</a>
+      <a class="btn" href="#linha"><span aria-hidden="true">▦</span> EXPLORAR APLICATIVOS</a>
+    </div>
+    <p class="meta" id="hero-meta">WINDOWS · LAUNCHER</p>
+    <ul class="facts" id="hero-facts"></ul>
+  </div>
+</section>
+
+<nav class="marquee" aria-label="Todos os aplicativos"><div class="track" id="marquee"></div></nav>
+
+<!-- ======================================================== 01 -->
+<section id="aplicativos" class="sec">
+  <div class="label"><b>01</b> / APLICATIVOS</div>
+  <div class="split">
+    <div>
+      <h2 class="big"><span id="n-apps">—</span> apps. Um <em class="hl">só</em> lugar.</h2>
+      <p class="body" id="apps-intro">Gestão, engenharia, documentos e utilitários — os seus e os de terceiros que você usa. O launcher sabe o que está instalado, o que tem versão nova no GitHub e instala com um clique.</p>
+      <div class="btns">
+        <a class="btn primary" href="sigerall://mostrar">ABRIR NO SIGERALL</a>
+        <a class="btn" href="sigerall://pagina/atualizacoes">ATUALIZAR TUDO</a>
+        <a class="btn" href="https://github.com/regivaldsud?tab=repositories" target="_blank" rel="noopener">VER NO GITHUB ↗</a>
+      </div>
+      <p class="note"><b>Como funciona:</b> os botões ABRIR e INSTALAR deste site pedem ao launcher para fazer a ação (o navegador confirma na primeira vez). Os dados foram gerados pelo launcher em <span id="gerado">—</span>.</p>
+    </div>
+    <dl class="stats" id="stats"></dl>
+  </div>
+  <nav class="icon-grid" id="icon-grid" aria-label="Aplicativos"></nav>
+</section>
+
+<!-- ======================================================== 02 -->
+<section id="linha" class="sec">
+  <div class="label"><b>02</b> / A LINHA</div>
+  <div class="head-row">
+    <h2 class="mid">Escolha um aplicativo.</h2>
+    <div class="filters" id="filters" role="toolbar" aria-label="Filtros"></div>
+  </div>
+  <div class="search"><input id="q-apps" type="search" placeholder="Buscar aplicativo, categoria, palavra…  (Ctrl+K)" aria-label="Buscar aplicativos"></div>
+  <div id="lineup" class="lineup"></div>
+  <h3 class="sub-h" id="terceiros-h">Também neste PC</h3>
+  <div id="others" class="others"></div>
+</section>
+
+<!-- ======================================================== 03 -->
+<section id="principios" class="sec">
+  <div class="label"><b>03</b> / PRINCÍPIOS · VALEM PARA TODO APP</div>
+  <h2 class="big">Feito do jeito <em class="hl">certo</em>.</h2>
+  <p class="body">Todo aplicativo da família segue as mesmas regras — é isso que deixa tudo sob controle.</p>
+  <div class="grid6" id="principles"></div>
+</section>
+
+<!-- ======================================================== 04 -->
+<section id="repositorios" class="sec">
+  <div class="label"><b>04</b> / REPOSITÓRIOS · GITHUB</div>
+  <div class="head-row">
+    <h2 class="mid">Cada repositório, com o que faz.</h2>
+    <div class="filters" id="repo-filters" role="toolbar" aria-label="Tipo de repositório"></div>
+  </div>
+  <div class="search"><input id="q-repos" type="search" placeholder="Buscar repositório…" aria-label="Buscar repositórios"></div>
+  <div class="table-wrap"><table class="repos" id="repos"><thead><tr><th>REPOSITÓRIO</th><th>TIPO</th><th>O QUE FAZ</th><th>RELEASE</th><th>ATUALIZADO</th><th></th></tr></thead><tbody></tbody></table></div>
+</section>
+
+<!-- ======================================================== 05 -->
+<section id="biblioteca" class="sec">
+  <div class="label"><b>05</b> / BIBLIOTECA · SKILLS E AGENTES</div>
+  <div class="head-row">
+    <h2 class="mid">Skills e agentes de todos os projetos.</h2>
+    <div class="filters" id="lib-filters" role="toolbar" aria-label="Skills ou agentes"></div>
+  </div>
+  <div class="search two"><input id="q-lib" type="search" placeholder="Buscar skill ou agente…" aria-label="Buscar skills e agentes"><select id="lib-proj" aria-label="Projeto"></select></div>
+  <div id="lib" class="lib"></div>
+  <p class="note">Para usar uma skill ou agente em outro projeto: no launcher, aba SKILLS/AGENTES → <b>USAR NO CLAUDE</b> (copia para <code>~/.claude</code>). <a href="sigerall://pagina/skills">Abrir a aba SKILLS</a> · <a href="sigerall://pagina/agentes">Abrir a aba AGENTES</a></p>
+</section>
+
+<!-- ======================================================== 06 -->
+<section id="mcp" class="sec">
+  <div class="label"><b>06</b> / MCP · FERRAMENTAS DOS AGENTES</div>
+  <div class="split">
+    <div>
+      <h2 class="big">Os agentes <em class="hl">operam</em> os apps.</h2>
+      <p class="body">Servidores MCP configurados no Claude Code deste PC: o que cada agente consegue ler e operar. Só o nome, o tipo e o programa aparecem aqui — chaves e argumentos ficam de fora.</p>
+    </div>
+    <dl class="stats" id="mcp-stats"></dl>
+  </div>
+  <div class="mcp" id="mcp-list"></div>
+</section>
+
+<!-- ======================================================== 07 -->
+<section id="criar" class="sec">
+  <div class="label"><b>07</b> / CRIAR APP · O PONTO DE PARTIDA</div>
+  <h2 class="big">Um app novo, <em class="serif">do zero ao launcher</em>.</h2>
+  <p class="body">O caminho que todo aplicativo da família percorre. Cada passo tem uma skill ou agente que faz o trabalho — peça ao Claude pelo nome.</p>
+  <ol class="steps" id="steps"></ol>
+</section>
+
+<!-- ======================================================== 08 -->
+<section id="projetos" class="sec">
+  <div class="label"><b>08</b> / PROJETOS · CONTROLE DO PROCESSO</div>
+  <div class="split">
+    <div>
+      <h2 class="big">Nenhum projeto <em class="hl">parado</em>.</h2>
+      <p class="body">Cada pasta de APPS, na ordem de prioridade: grupo, última mudança, situação no GitHub e o que falta para andar. Projeto sem mudança há mais de 14 dias aparece como parado.</p>
+      <p class="note" id="proj-gerado">—</p>
+    </div>
+    <dl class="stats" id="proj-stats"></dl>
+  </div>
+  <div class="filters" id="proj-filters" role="toolbar" aria-label="Situação dos projetos" style="margin:28px 0 18px"></div>
+  <div class="table-wrap"><table class="repos" id="proj"><thead><tr><th>Nº</th><th>PROJETO</th><th>GRUPO</th><th>SITUAÇÃO</th><th>ÚLTIMA MUDANÇA</th><th>PRÓXIMO PASSO</th></tr></thead><tbody></tbody></table></div>
+</section>
+
+<!-- ======================================================== CTA -->
+<section id="comecar" class="sec cta-sec">
+  <p class="kicker">FAMÍLIA SIGER · CONTROLE</p>
+  <h2 class="huge">Tudo num <em class="hl">só</em> lugar.</h2>
+  <p class="body center">Abra, instale, atualize e crie — o launcher é o motor, o GitHub guarda, este site mostra.</p>
+  <div class="btns center">
+    <a class="btn primary" href="sigerall://mostrar">ABRIR O SIGERALL</a>
+    <a class="btn" href="#criar">CRIAR UM APP</a>
+  </div>
+</section>
+</main>
+
+<footer class="foot">
+  <div class="foot-grid">
+    <div class="foot-brand">
+      <img src="icones/sigerall.png" alt="" width="40" height="40">
+      <p>SIGERALL — a central de aplicativos da família SIGER: launcher, GitHub e biblioteca de skills e agentes.</p>
+      <p class="mono" id="foot-gen">—</p>
+    </div>
+    <nav><h4>SIGERALL</h4><a href="sigerall://mostrar">Abrir o launcher</a><a href="sigerall://pagina/atualizacoes">Atualizações</a><a href="sigerall://pagina/repos">Aba Repositórios</a><a href="https://github.com/regivaldsud/SIGERALL" target="_blank" rel="noopener">Código ↗</a></nav>
+    <nav id="foot-apps"><h4>FAMÍLIA SIGER</h4></nav>
+    <nav><h4>RECURSOS</h4><a href="#repositorios">Repositórios</a><a href="#biblioteca">Skills e agentes</a><a href="#mcp">Servidores MCP</a><a href="#criar">Criar um app</a><a href="#principios">Princípios</a></nav>
+    <nav><h4>GITHUB</h4><a href="https://github.com/regivaldsud" target="_blank" rel="noopener">Perfil ↗</a><a href="https://github.com/regivaldsud?tab=repositories" target="_blank" rel="noopener">Repositórios ↗</a><a href="https://github.com/regivaldsud/SIGERALL/releases" target="_blank" rel="noopener">Releases do launcher ↗</a></nav>
+  </div>
+  <div class="foot-bar"><span>© 2026 SIGER</span><span>LAUNCHER · GITHUB · CLAUDE</span></div>
+</footer>
+
+<!-- pagina de detalhe de um app (#detalhe-<id>), como a pagina de cada app do site de referencia -->
+<div id="detalhe" class="detail" role="dialog" aria-modal="true" aria-labelledby="dt-nome" hidden>
+  <div class="detail-bar"><a class="cell" href="#linha">← TODOS OS APLICATIVOS</a><nav class="dt-jump" id="dt-jump" aria-label="Seções do app"></nav><a class="cell" href="#linha" aria-label="Fechar">✕</a></div>
+  <div class="detail-body" id="dt-body"></div>
+</div>
+
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+<script src="dados.js"></script>
+<script src="site.js"></script>
+</body>
+</html>
